@@ -132,41 +132,58 @@ class _BerandaPelangganPageState extends State<BerandaPelangganPage> {
             ),
           ),
           const SizedBox(height: 20),
-          Container(
-            width: double.infinity,
-            padding: const EdgeInsets.all(20),
-            decoration: BoxDecoration(
-              color: Warna.utama,
-              borderRadius: BorderRadius.circular(16),
-            ),
-            child: const Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+
+          // Banner gambar menggunakan Image.network
+          ClipRRect(
+            borderRadius: BorderRadius.circular(16),
+            child: Stack(
               children: [
-                Icon(
-                  Icons.local_laundry_service,
-                  color: Colors.white,
-                  size: 35,
+                Image.network(
+                  'https://images.unsplash.com/photo-1545173168-9f1947eebb7f?w=900',
+                  width: double.infinity,
+                  height: 190,
+                  fit: BoxFit.cover,
+                  errorBuilder: (context, error, stackTrace) {
+                    return Container(
+                      width: double.infinity,
+                      height: 190,
+                      color: Warna.utama,
+                      child: const Icon(
+                        Icons.local_laundry_service,
+                        color: Colors.white,
+                        size: 65,
+                      ),
+                    );
+                  },
                 ),
-                SizedBox(height: 12),
-                Text(
-                  'Laundry jadi lebih mudah!',
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontSize: 18,
-                    fontWeight: FontWeight.bold,
+                Container(
+                  width: double.infinity,
+                  height: 190,
+                  padding: const EdgeInsets.all(18),
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      colors: [
+                        Colors.black.withValues(alpha: 0.65),
+                        Colors.transparent,
+                      ],
+                      begin: Alignment.bottomLeft,
+                      end: Alignment.topRight,
+                    ),
                   ),
-                ),
-                SizedBox(height: 5),
-                Text(
-                  'Pesan laundry dan nikmati layanan antar jemput.',
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontSize: 13,
+                  alignment: Alignment.bottomLeft,
+                  child: const Text(
+                    'Laundry jadi lebih mudah!\nPesan laundry dan nikmati layanan antar jemput.',
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 15,
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
                 ),
               ],
             ),
           ),
+
           const SizedBox(height: 24),
           const Text(
             'Menu Pelanggan',
