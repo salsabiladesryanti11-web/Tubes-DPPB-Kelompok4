@@ -23,8 +23,8 @@ class ApiException implements Exception {
   String toString() => pesan;
 }
 
-/// Dipakai bersama oleh semua fitur: mengirim request GET, POST, PUT, DELETE
-/// dan menambahkan header Authorization: Bearer token.
+/// Dipakai bersama oleh semua fitur: mengirim request GET, POST, PUT, PATCH,
+/// DELETE dan menambahkan header Authorization: Bearer token.
 class ApiService {
   static const _storage = FlutterSecureStorage();
   static const _kunciToken = 'access_token';
@@ -51,6 +51,11 @@ class ApiService {
     String path,
     Map<String, dynamic> body,
   ) => _kirim('PUT', path, body);
+
+  static Future<Map<String, dynamic>> patch(
+    String path,
+    Map<String, dynamic> body,
+  ) => _kirim('PATCH', path, body);
 
   static Future<Map<String, dynamic>> delete(String path) =>
       _kirim('DELETE', path);
