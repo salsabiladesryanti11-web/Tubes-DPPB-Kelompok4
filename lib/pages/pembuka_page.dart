@@ -7,6 +7,7 @@ import '../widgets/umpan_balik.dart';
 import '../widgets/widget_umum.dart';
 import 'admin/admin_home_page.dart';
 import 'owner/owner_home_page.dart';
+import 'pelanggan/beranda_pelanggan_page.dart';
 import 'login_page.dart';
 
 /// Halaman pertama: memeriksa token yang tersimpan, lalu membuka halaman
@@ -73,6 +74,10 @@ Widget halamanUtama(Pengguna pengguna) {
 
   if (pengguna.role == 'Owner') {
     return const OwnerHomePage();
+  }
+
+  if (pengguna.role == 'Pelanggan') {
+    return const BerandaPelangganPage();
   }
 
   return BerandaSementaraPage(pengguna: pengguna);
