@@ -1,0 +1,98 @@
+import 'package:flutter/material.dart';
+
+import '../data/pengguna.dart';
+import '../service/api_service.dart';
+import '../service/auth_service.dart';
+import '../widgets/umpan_balik.dart';
+import '../widgets/widget_umum.dart';
+import 'login_page.dart';
+
+/// Halaman pertama: memeriksa token yang tersimpan, lalu membuka halaman
+/// login atau langsung ke menu sesuai role.
+class PembukaPage extends StatefulWidget {
+  const PembukaPage({super.key});
+
+  @override
+  State<PembukaPage> createState() => _PembukaPageState();
+}
+
+class _PembukaPageState extends State<PembukaPage> {
+  String? _error;
+
+  @override
+  void initState() {
+    super.initState();
+    _periksa();
+  }
+
+  Future<void> _periksa() async {
+    try {
+      final pengguna = await AuthService.cekLogin();
+      if (!mounted) return;
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute(
+          builder: (_) =>
+              pengguna == null ? const LoginPage() : halamanUtama(pengguna),
+        ),
+      );
+    } on ApiException catch (e) {
+      if (mounted) setState(() => _error = e.pesan);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: _error == null
+          ? const Center(child: CircularProgressIndicator())
+          : TampilanGagal(
+              pesan: _error!,
+              onCobaLagi: () {
+                setState(() => _error = null);
+                _periksa();
+              },
+            ),
+    );
+  }
+}
+
+/// Menentukan halaman utama menurut role.
+/// Setelah halaman role dibuat, daftarkan di sini, contoh:
+///   if (pengguna.role == 'Admin') return const AdminHomePage();
+Widget halamanUtama(Pengguna pengguna) {
+  return BerandaSementaraPage(pengguna: pengguna);
+}
+
+/// Dipakai sampai halaman utama tiap role selesai dibuat.
+class BerandaSementaraPage extends StatelessWidget {
+  final Pengguna pengguna;
+
+  const BerandaSementaraPage({super.key, required this.pengguna});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Chicuci'),
+        actions: [
+          IconButton(
+            tooltip: 'Keluar',
+            onPressed: () => prosesLogout(context),
+            icon: const Icon(Icons.logout),
+          ),
+        ],
+      ),
+      body: Center(
+        child: Padding(
+          padding: const EdgeInsets.all(24),
+          child: Text(
+            'Halo, ${pengguna.namaLengkap}.\n'
+            'Anda masuk sebagai ${pengguna.role}.',
+            textAlign: TextAlign.center,
+          ),
+        ),
+      ),
+    );
+  }
+}
