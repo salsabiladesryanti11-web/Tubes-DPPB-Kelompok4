@@ -5,6 +5,7 @@ import '../service/api_service.dart';
 import '../service/auth_service.dart';
 import '../widgets/umpan_balik.dart';
 import '../widgets/widget_umum.dart';
+import 'admin/admin_home_page.dart';
 import 'login_page.dart';
 
 /// Halaman pertama: memeriksa token yang tersimpan, lalu membuka halaman
@@ -59,8 +60,9 @@ class _PembukaPageState extends State<PembukaPage> {
 
 /// Menentukan halaman utama menurut role.
 /// Setelah halaman role dibuat, daftarkan di sini, contoh:
-///   if (pengguna.role == 'Admin') return const AdminHomePage();
+///   if (pengguna.role == 'Kurir') return const KurirHomePage();
 Widget halamanUtama(Pengguna pengguna) {
+  if (pengguna.role == 'Admin') return const AdminHomePage();
   return BerandaSementaraPage(pengguna: pengguna);
 }
 

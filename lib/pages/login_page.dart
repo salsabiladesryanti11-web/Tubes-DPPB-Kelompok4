@@ -78,7 +78,10 @@ class _LoginPageState extends State<LoginPage> {
                   children: [
                     ClipRRect(
                       borderRadius: BorderRadius.circular(12),
-                      child: const LogoChicuci(tinggi: 170),
+                      child: const ColoredBox(
+                        color: Colors.white,
+                        child: LogoChicuci(tinggi: 170),
+                      ),
                     ),
                     const SizedBox(height: 24),
                     Text(

@@ -28,3 +28,4 @@ flutter:
   uses-material-design: true
   assets:
     - assets/images/logo-chicuci.jpeg
+    - assets/images/paket/
