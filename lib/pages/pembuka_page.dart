@@ -6,6 +6,7 @@ import '../service/auth_service.dart';
 import '../widgets/umpan_balik.dart';
 import '../widgets/widget_umum.dart';
 import 'admin/admin_home_page.dart';
+import 'owner/owner_home_page.dart';
 import 'login_page.dart';
 
 /// Halaman pertama: memeriksa token yang tersimpan, lalu membuka halaman
@@ -29,7 +30,9 @@ class _PembukaPageState extends State<PembukaPage> {
   Future<void> _periksa() async {
     try {
       final pengguna = await AuthService.cekLogin();
+
       if (!mounted) return;
+
       Navigator.pushReplacement(
         context,
         MaterialPageRoute(
@@ -38,7 +41,9 @@ class _PembukaPageState extends State<PembukaPage> {
         ),
       );
     } on ApiException catch (e) {
-      if (mounted) setState(() => _error = e.pesan);
+      if (mounted) {
+        setState(() => _error = e.pesan);
+      }
     }
   }
 
@@ -46,7 +51,9 @@ class _PembukaPageState extends State<PembukaPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       body: _error == null
-          ? const Center(child: CircularProgressIndicator())
+          ? const Center(
+              child: CircularProgressIndicator(),
+            )
           : TampilanGagal(
               pesan: _error!,
               onCobaLagi: () {
@@ -59,10 +66,15 @@ class _PembukaPageState extends State<PembukaPage> {
 }
 
 /// Menentukan halaman utama menurut role.
-/// Setelah halaman role dibuat, daftarkan di sini, contoh:
-///   if (pengguna.role == 'Kurir') return const KurirHomePage();
 Widget halamanUtama(Pengguna pengguna) {
-  if (pengguna.role == 'Admin') return const AdminHomePage();
+  if (pengguna.role == 'Admin') {
+    return const AdminHomePage();
+  }
+
+  if (pengguna.role == 'Owner') {
+    return const OwnerHomePage();
+  }
+
   return BerandaSementaraPage(pengguna: pengguna);
 }
 
@@ -70,7 +82,10 @@ Widget halamanUtama(Pengguna pengguna) {
 class BerandaSementaraPage extends StatelessWidget {
   final Pengguna pengguna;
 
-  const BerandaSementaraPage({super.key, required this.pengguna});
+  const BerandaSementaraPage({
+    super.key,
+    required this.pengguna,
+  });
 
   @override
   Widget build(BuildContext context) {
