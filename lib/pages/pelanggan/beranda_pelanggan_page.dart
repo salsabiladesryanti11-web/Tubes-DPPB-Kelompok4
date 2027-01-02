@@ -1,5 +1,9 @@
 import 'package:flutter/material.dart';
+
 import '../../config/tema.dart';
+import '../../widgets/umpan_balik.dart';
+import 'pesanan_list_page.dart';
+import 'alamat_list_page.dart';
 
 class BerandaPelangganPage extends StatefulWidget {
   const BerandaPelangganPage({super.key});
@@ -16,24 +20,48 @@ class _BerandaPelangganPageState extends State<BerandaPelangganPage> {
     {
       'nama': 'Pesanan Saya',
       'ikon': Icons.receipt_long_outlined,
-      'deskripsi': 'Lihat pesanan laundry',
+      'deskripsi': 'Lihat dan kelola pesanan laundry',
+      'halaman': 1,
     },
     {
       'nama': 'Alamat Tersimpan',
       'ikon': Icons.location_on_outlined,
-      'deskripsi': 'Kelola alamat pengiriman',
+      'deskripsi': 'Kelola alamat penjemputan',
+      'halaman': 2,
     },
     {
       'nama': 'Layanan Laundry',
       'ikon': Icons.local_laundry_service_outlined,
-      'deskripsi': 'Pilih layanan laundry',
+      'deskripsi': 'Informasi layanan laundry',
+      'halaman': 0,
     },
     {
       'nama': 'Bantuan',
       'ikon': Icons.help_outline,
       'deskripsi': 'Butuh bantuan?',
+      'halaman': 0,
     },
   ];
+
+  Widget _halamanAktif() {
+    if (halamanAktif == 1) {
+      return const PesananListPage();
+    }
+
+    if (halamanAktif == 2) {
+      return const AlamatListPage();
+    }
+
+    return _beranda();
+  }
+
+  void _bukaMenu(int halaman) {
+    if (halaman == 1 || halaman == 2) {
+      setState(() {
+        halamanAktif = halaman;
+      });
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -48,24 +76,13 @@ class _BerandaPelangganPageState extends State<BerandaPelangganPage> {
         ),
         actions: [
           IconButton(
-            onPressed: () {},
+            onPressed: () => prosesLogout(context),
             icon: const Icon(Icons.logout),
             tooltip: 'Keluar',
           ),
         ],
       ),
-
-      body: halamanAktif == 0
-          ? _beranda()
-          : Center(
-              child: Text(
-                halamanAktif == 1
-                    ? 'Halaman Pesanan'
-                    : 'Halaman Alamat',
-                style: const TextStyle(fontSize: 18),
-              ),
-            ),
-
+      body: _halamanAktif(),
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: halamanAktif,
         onTap: (index) {
@@ -106,9 +123,7 @@ class _BerandaPelangganPageState extends State<BerandaPelangganPage> {
               fontWeight: FontWeight.bold,
             ),
           ),
-
           const SizedBox(height: 6),
-
           const Text(
             'Mau laundry apa hari ini?',
             style: TextStyle(
@@ -116,9 +131,7 @@ class _BerandaPelangganPageState extends State<BerandaPelangganPage> {
               color: Colors.grey,
             ),
           ),
-
           const SizedBox(height: 20),
-
           Container(
             width: double.infinity,
             padding: const EdgeInsets.all(20),
@@ -154,9 +167,7 @@ class _BerandaPelangganPageState extends State<BerandaPelangganPage> {
               ],
             ),
           ),
-
           const SizedBox(height: 24),
-
           const Text(
             'Menu Pelanggan',
             style: TextStyle(
@@ -164,9 +175,7 @@ class _BerandaPelangganPageState extends State<BerandaPelangganPage> {
               fontWeight: FontWeight.bold,
             ),
           ),
-
           const SizedBox(height: 12),
-
           GridView.builder(
             shrinkWrap: true,
             physics: const NeverScrollableScrollPhysics(),
@@ -187,35 +196,39 @@ class _BerandaPelangganPageState extends State<BerandaPelangganPage> {
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(14),
                 ),
-                child: Padding(
-                  padding: const EdgeInsets.all(12),
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Icon(
-                        item['ikon'],
-                        color: Warna.utama,
-                        size: 32,
-                      ),
-                      const SizedBox(height: 10),
-                      Text(
-                        item['nama'],
-                        textAlign: TextAlign.center,
-                        style: const TextStyle(
-                          fontWeight: FontWeight.bold,
-                          fontSize: 13,
+                child: InkWell(
+                  borderRadius: BorderRadius.circular(14),
+                  onTap: () => _bukaMenu(item['halaman'] as int),
+                  child: Padding(
+                    padding: const EdgeInsets.all(12),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Icon(
+                          item['ikon'] as IconData,
+                          color: Warna.utama,
+                          size: 32,
                         ),
-                      ),
-                      const SizedBox(height: 5),
-                      Text(
-                        item['deskripsi'],
-                        textAlign: TextAlign.center,
-                        style: const TextStyle(
-                          fontSize: 11,
-                          color: Colors.grey,
+                        const SizedBox(height: 10),
+                        Text(
+                          item['nama'] as String,
+                          textAlign: TextAlign.center,
+                          style: const TextStyle(
+                            fontWeight: FontWeight.bold,
+                            fontSize: 13,
+                          ),
                         ),
-                      ),
-                    ],
+                        const SizedBox(height: 5),
+                        Text(
+                          item['deskripsi'] as String,
+                          textAlign: TextAlign.center,
+                          style: const TextStyle(
+                            fontSize: 11,
+                            color: Colors.grey,
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               );
